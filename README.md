@@ -49,7 +49,7 @@ npm run seed:demo
 
 Tạo tài khoản `demo@capmoney.test` (mật khẩu ở `DEMO_USER` trong `scripts/seed-demo.js`) với 3 ví, giao dịch thu/chi 3 tháng gần nhất, chuyển tiền giữa các ví và 5 ngân sách tháng hiện tại (có mục vượt và gần chạm hạn mức). Chạy lại sẽ xoá dữ liệu cũ của tài khoản demo rồi tạo lại.
 
-## Lấy token để test khi chưa có API đăng nhập
+## Lấy token để test API
 
 ```bash
 npm run dev:token
@@ -62,7 +62,7 @@ Gửi kèm header `Authorization: Bearer <token>` cho mọi API.
 ## Kết nối từ app Android
 
 - Emulator: `http://10.0.2.2:5000/api/` (đã cấu hình sẵn trong `ApiClient.java`).
-- Điện thoại thật: đổi `10.0.2.2` thành IP LAN của máy chạy server, điện thoại và máy tính dùng chung WiFi.
+- Điện thoại thật: điện thoại và máy tính dùng chung Wi-Fi, nhập IP của máy tính ở dòng “Máy chủ” trên màn Đăng nhập, hoặc Tab Cá nhân → Địa chỉ máy chủ.
 - Ảnh upload lưu ở `public/uploads/`, truy cập qua `http://<host>:5000/uploads/<tên file>`.
 
 ## Khuôn JSON trả về
@@ -77,18 +77,29 @@ Lỗi thì `success: false` và `data: null`.
 
 ## Danh sách API
 
-| Method | Đường dẫn | Mô tả | Trạng thái |
+| Method | Đường dẫn | Mô tả | Cần đăng nhập |
 |---|---|---|---|
-| GET | `/api/categories?type=expense\|income` | Danh mục thu/chi | Có |
-| POST | `/api/transactions` | Tạo giao dịch, `multipart/form-data`, ảnh ở field `image` (≤ 5MB, JPG/PNG/WEBP) | Có |
-| GET | `/api/transactions?month=&year=&wallet_id=&type=` | Danh sách giao dịch trong tháng | Có |
-| DELETE | `/api/transactions/:id` | Xoá giao dịch, hoàn số dư ví, xoá file ảnh | Có |
-| POST | `/api/auth/register`, `/api/auth/login` | Đăng ký, đăng nhập | Chưa có |
-| GET | `/api/auth/profile` | Thông tin user | Chưa có |
-| GET, POST, PUT | `/api/wallets` | Quản lý ví | Chưa có |
-| POST | `/api/wallets/transfer` | Chuyển tiền giữa các ví | Chưa có |
-| GET | `/api/analytics/summary` | Thống kê theo danh mục | Chưa có |
-| GET, POST, DELETE | `/api/budgets` | Ngân sách | Chưa có |
+| POST | `/api/auth/register` | Đăng ký tài khoản | Không |
+| POST | `/api/auth/login` | Đăng nhập | Không |
+| GET | `/api/auth/profile` | Xem thông tin tài khoản | Có |
+| PUT | `/api/auth/password` | Đổi mật khẩu | Có |
+| POST | `/api/auth/avatar` | Tải ảnh đại diện lên | Có |
+| GET | `/api/transactions` | Xem danh sách giao dịch | Có |
+| GET | `/api/transactions/search` | Tìm kiếm giao dịch | Có |
+| POST | `/api/transactions` | Tạo giao dịch, có thể kèm ảnh | Có |
+| PUT | `/api/transactions/:id` | Cập nhật giao dịch | Có |
+| DELETE | `/api/transactions/:id` | Xóa giao dịch | Có |
+| GET | `/api/wallets` | Xem danh sách ví | Có |
+| POST | `/api/wallets` | Tạo ví | Có |
+| POST | `/api/wallets/transfer` | Chuyển tiền giữa các ví | Có |
+| GET | `/api/wallets/transfers` | Xem lịch sử chuyển tiền | Có |
+| PUT | `/api/wallets/:id` | Cập nhật ví | Có |
+| GET | `/api/budgets` | Xem ngân sách | Có |
+| POST | `/api/budgets` | Tạo hoặc cập nhật ngân sách | Có |
+| DELETE | `/api/budgets/:id` | Xóa ngân sách | Có |
+| GET | `/api/analytics/summary` | Xem thống kê tổng quan | Có |
+| GET | `/api/analytics/trend` | Xem xu hướng thu chi | Có |
+| GET | `/api/categories` | Xem danh mục thu chi | Có |
 
 Khi thêm route mới, mount trong `src/app.js` ở chỗ comment giữ chỗ sẵn.
 
