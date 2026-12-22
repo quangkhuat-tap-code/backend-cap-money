@@ -57,11 +57,11 @@ npm run dev:token
 
 Lệnh in ra JWT của user id 1, hạn 30 ngày. Muốn user khác thì thêm id: `npm run dev:token -- 2`.
 
-Gửi kèm header `Authorization: Bearer <token>` cho mọi API.
+Gửi kèm header `Authorization: Bearer <token>` cho mọi API, trừ đăng ký và đăng nhập.
 
 ## Kết nối từ app Android
 
-- Emulator: `http://10.0.2.2:5000/api/` (đã cấu hình sẵn trong `ApiClient.java`).
+- Emulator: `http://10.0.2.2:5000/api/` (đã cấu hình sẵn trong `ServerConfig.java`).
 - Điện thoại thật: điện thoại và máy tính dùng chung Wi-Fi, nhập IP của máy tính ở dòng “Máy chủ” trên màn Đăng nhập, hoặc Tab Cá nhân → Địa chỉ máy chủ.
 - Ảnh upload lưu ở `public/uploads/`, truy cập qua `http://<host>:5000/uploads/<tên file>`.
 
@@ -83,25 +83,25 @@ Lỗi thì `success: false` và `data: null`.
 | POST | `/api/auth/login` | Đăng nhập | Không |
 | GET | `/api/auth/profile` | Xem thông tin tài khoản | Có |
 | PUT | `/api/auth/password` | Đổi mật khẩu | Có |
-| POST | `/api/auth/avatar` | Tải ảnh đại diện lên | Có |
-| GET | `/api/transactions` | Xem danh sách giao dịch | Có |
-| GET | `/api/transactions/search` | Tìm kiếm giao dịch | Có |
-| POST | `/api/transactions` | Tạo giao dịch, có thể kèm ảnh | Có |
+| POST | `/api/auth/avatar` | Tải ảnh đại diện lên, `multipart/form-data`, ảnh ở field `image` (≤ 5MB, JPG/PNG/WEBP) | Có |
+| GET | `/api/transactions?month=&year=&wallet_id=&type=` | Xem danh sách giao dịch trong tháng | Có |
+| GET | `/api/transactions/search?q=&page=` | Tìm giao dịch theo ghi chú hoặc danh mục, có phân trang | Có |
+| POST | `/api/transactions` | Tạo giao dịch, `multipart/form-data`, ảnh (không bắt buộc) ở field `image` (≤ 5MB, JPG/PNG/WEBP) | Có |
 | PUT | `/api/transactions/:id` | Cập nhật giao dịch | Có |
-| DELETE | `/api/transactions/:id` | Xóa giao dịch | Có |
+| DELETE | `/api/transactions/:id` | Xoá giao dịch, hoàn số dư ví, xoá file ảnh | Có |
 | GET | `/api/wallets` | Xem danh sách ví | Có |
 | POST | `/api/wallets` | Tạo ví | Có |
 | POST | `/api/wallets/transfer` | Chuyển tiền giữa các ví | Có |
-| GET | `/api/wallets/transfers` | Xem lịch sử chuyển tiền | Có |
+| GET | `/api/wallets/transfers?month=&year=` | Xem lịch sử chuyển tiền | Có |
 | PUT | `/api/wallets/:id` | Cập nhật ví | Có |
-| GET | `/api/budgets` | Xem ngân sách | Có |
+| GET | `/api/budgets?month=&year=` | Xem ngân sách | Có |
 | POST | `/api/budgets` | Tạo hoặc cập nhật ngân sách | Có |
-| DELETE | `/api/budgets/:id` | Xóa ngân sách | Có |
-| GET | `/api/analytics/summary` | Xem thống kê tổng quan | Có |
-| GET | `/api/analytics/trend` | Xem xu hướng thu chi | Có |
-| GET | `/api/categories` | Xem danh mục thu chi | Có |
+| DELETE | `/api/budgets/:id` | Xoá ngân sách | Có |
+| GET | `/api/analytics/summary?month=&year=&type=` | Thống kê theo danh mục | Có |
+| GET | `/api/analytics/trend?month=&year=&months=` | Xu hướng thu chi nhiều tháng (2–12, mặc định 6) | Có |
+| GET | `/api/categories?type=expense\|income` | Xem danh mục thu chi | Có |
 
-Khi thêm route mới, mount trong `src/app.js` ở chỗ comment giữ chỗ sẵn.
+Khi thêm route mới, mount trong `src/app.js`, đặt trước phần xử lý 404.
 
 ## Cấu trúc thư mục
 
@@ -113,6 +113,6 @@ src/
 ├── middlewares/      # auth (JWT), upload (multer)
 ├── routes/           # Khai báo đường dẫn
 └── utils/            # AppError, câu query dùng chung
-scripts/              # run-sql.js, dev-token.js
+scripts/              # run-sql.js, dev-token.js, seed-demo.js
 public/uploads/       # Ảnh upload (không commit)
 ```
