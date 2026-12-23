@@ -21,6 +21,14 @@ API Node.js + Express + MySQL cho app Android CapMoney.
    cp .env.example .env
    ```
 
+   Thay `JWT_SECRET` bằng chuỗi ngẫu nhiên của riêng máy bạn (repo công khai, không dùng lại chuỗi mẫu). Tạo chuỗi bằng lệnh:
+
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+   ```
+
+   Đổi `JWT_SECRET` thì mọi phiên đăng nhập cũ hết hiệu lực, app tự về màn Đăng nhập.
+
 3. Tạo database `capmoney`, 6 bảng và danh mục mặc định (chạy lại nhiều lần không bị trùng):
 
    ```bash
