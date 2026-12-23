@@ -65,6 +65,23 @@ Gửi kèm header `Authorization: Bearer <token>` cho mọi API, trừ đăng k�
 - Điện thoại thật: điện thoại và máy tính dùng chung Wi-Fi, nhập IP của máy tính ở dòng “Máy chủ” trên màn Đăng nhập, hoặc Tab Cá nhân → Địa chỉ máy chủ.
 - Ảnh upload lưu ở `public/uploads/`, truy cập qua `http://<host>:5000/uploads/<tên file>`.
 
+## Chạy test
+
+Chạy test bằng lệnh:
+
+```bash
+npm test
+```
+
+Không cần bật MySQL. Các test hiện kiểm tra:
+
+- Hàm tính khoảng tháng và năm.
+- API từ chối token thiếu, sai hoặc hết hạn.
+- API đăng ký, đăng nhập và đổi mật khẩu từ chối dữ liệu không hợp lệ.
+- API tạo ví, cập nhật ví và chuyển tiền từ chối dữ liệu không hợp lệ.
+
+Các test chưa kiểm tra những trường hợp cần đọc hoặc ghi dữ liệu trong MySQL, như đăng ký hoặc đăng nhập thành công, cập nhật ví thành công và chuyển tiền.
+
 ## Khuôn JSON trả về
 
 Mọi API đều trả đúng 3 trường:
@@ -113,6 +130,8 @@ src/
 ├── middlewares/      # auth (JWT), upload (multer)
 ├── routes/           # Khai báo đường dẫn
 └── utils/            # AppError, câu query dùng chung
+test/                 # Test tự động bằng node:test
+test-support/         # Helper dùng chung cho test API
 scripts/              # run-sql.js, dev-token.js, seed-demo.js
 public/uploads/       # Ảnh upload (không commit)
 ```
